@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { quickSort, mergeSort } from './utils/algorithm';
 import { useSortingTests } from './hooks/useSortingTests';
 import type { InputType } from "./hooks/useSortingTests";
