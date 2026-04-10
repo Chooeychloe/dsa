@@ -1,4 +1,3 @@
-// Merge Sort implementation
 export const mergeSort = (arr: number[]): number[] => {
   if (arr.length <= 1) return arr;
   const mid = Math.floor(arr.length / 2);
@@ -18,7 +17,6 @@ const merge = (left: number[], right: number[]): number[] => {
   return [...result, ...left.slice(l), ...right.slice(r)];
 };
 
-// Quick Sort implementation (Pivot at end)
 export const quickSort = (arr: number[]): number[] => {
   if (arr.length <= 1) return arr;
   const pivot = arr[arr.length - 1];

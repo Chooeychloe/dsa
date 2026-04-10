@@ -10,7 +10,6 @@ const AlgorithmCard: React.FC<Props> = ({ algorithmA, algorithmB }) => {
     <div className="bg-white p-6 rounded-xl shadow-md border-t-4 border-indigo-500">
       <h3 className="text-lg font-bold text-gray-800 mb-4">System & Study Configuration</h3>
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6 text-sm">
-        {/* Hardware Specs - Part III Requirement */}
         <div className="space-y-2">
           <p className="font-semibold text-indigo-600 uppercase tracking-wider text-xs">Environment</p>
           <ul className="space-y-1 text-gray-600">
@@ -21,7 +20,6 @@ const AlgorithmCard: React.FC<Props> = ({ algorithmA, algorithmB }) => {
           </ul>
         </div>
 
-        {/* Algorithm Selection - Part I Requirement */}
         <div className="space-y-2">
           <p className="font-semibold text-indigo-600 uppercase tracking-wider text-xs">Selected Algorithms</p>
           <ul className="space-y-1 text-gray-600">

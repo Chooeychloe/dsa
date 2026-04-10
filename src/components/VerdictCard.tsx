@@ -67,7 +67,7 @@ const VerdictCard: React.FC<Props> = ({ dataA, dataB }) => {
       </div>
 
       <div className="mt-6 p-4 bg-gray-900 rounded-lg">
-        <h4 className="text-xs font-bold text-indigo-400 uppercase mb-2">Technical Summary for Part VIII</h4>
+        <h4 className="text-xs font-bold text-indigo-400 uppercase mb-2">Technical Summary</h4>
         <p className="text-xs text-gray-300 leading-relaxed italic">
           "Based on observations on the Intel i5-13420H, {analysis.winner} is the superior choice for large datasets. 
           While Quick Sort may be faster for small n due to lower constant overhead, the crossover point at 
