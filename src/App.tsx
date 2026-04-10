@@ -16,7 +16,12 @@ const App = () => {
   const qs = useSortingTests(quickSort);
   const ms = useSortingTests(mergeSort);
   const [currentType, setCurrentType] = useState<InputType>("Random");
+  const isDev = import.meta.env.DEV;
 
+  const studyConfig = {
+    trials: isDev ? 10 : 5, 
+    protocol: isDev ? "High-Precision Local" : "Standard Empirical",
+  };
   useEffect(() => {
     if (typeof (qs as any).setResults === "function") {
       (qs as any).setResults([]);
@@ -38,7 +43,7 @@ const App = () => {
         <div className="flex justify-between items-start">
           <div>
             <h1 className="text-3xl font-black text-gray-800 tracking-tight">
-              Sorting Empirical Analysis
+             Belgica's Sorting Empirical Analysis
             </h1>
             <p className="text-gray-600 font-medium">
               Validation of Asymptotic Behavior
@@ -51,8 +56,11 @@ const App = () => {
       <div className="mb-8 space-y-6">
         <DataStructureAnalysis />
 
-        <AlgorithmCard algorithmA="Quick Sort" algorithmB="Merge Sort" />
-
+        <AlgorithmCard
+          algorithmA="Quick Sort"
+          algorithmB="Merge Sort"
+          trials={studyConfig.trials}
+        />
         <div className="bg-white p-6 rounded-xl shadow-sm border border-gray-200">
           <div className="flex items-center justify-between mb-4">
             <h4 className="text-sm font-bold text-gray-700 uppercase tracking-widest">

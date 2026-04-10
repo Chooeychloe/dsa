@@ -1,73 +1,57 @@
-# React + TypeScript + Vite
+# Sorting Empirical Analysis Dashboard
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Empirical Analysis of Algorithms:
 
-Currently, two official plugins are available:
+This project is a React + Vite application designed to measure and visualize the performance of Quick Sort and Merge Sort on 13th Generation Intel hardware (specifically optimized for the i5-13420H).
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## 🛠️ Installation
 
-## React Compiler
+Follow these steps to set up the project locally:
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+1. Clone the Repository:
+```bash
+git clone https://github.com/your-username/sorting-analysis.git
+cd sorting-analysis
 
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
 ```
-
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
-
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+2. Install Dependencies:
+Make sure you have Node.js installed.
+```bash
+npm install
 ```
+3. Launch the Development Server:
+```bash
+npm run dev
+```
+The app will be available at http://localhost:5173.
+
+## ⚙️ Environment Configuration
+
+The dashboard features a Hardware-Aware Metadata Engine. To ensure the reports correctly reflect the hardware being used (e.g., your Nitro V vs. a laboratory PC), you must configure the environment variables.
+
+1. Create the Environment File
+In the root directory of the project, create a file named .env.development.
+
+2. Add Your Hardware Metadata
+Copy and paste the following into the file, adjusting the values to match your current machine:
+```bash
+# Specific Processor Name for the Dashboard Header
+VITE_PROCESSOR_NAME=Intel Core i5-13420H (Nitro V)
+```
+3. **How it Works**
+
+- **Processor Name:**
+The value in VITE_PROCESSOR_NAME will be displayed in the System Environment Fingerprint section of the UI.
+
+- **Auto-Detection:** The dashboard will automatically detect Logical Cores (Threads) and Clock Precision using built-in browser APIs (navigator.hardwareConcurrency and performance.now()).
+
+## 🧪 Running the Analysis
+
+1. **Select Distribution**: Choose between Random, Sorted, or Reverse-Sorted.
+2. **Execute Tests**: Click "Run Analysis".
+3. **Results**: View the Log-Log Regression and Normalization Tables to determine the empirical complexity class.
+
+
+## 📝 Academic Disclosure
+
+This dashboard was developed to fulfill the requirements of Edan A. Belgica's MSCS requirement: Empirical Analysis. It uses amortized timing (averaging 10 trials per size $n$) to bypass browser-enforced timing jitter, ensuring sub-millisecond accuracy on modern 13th Gen Intel architectures.
