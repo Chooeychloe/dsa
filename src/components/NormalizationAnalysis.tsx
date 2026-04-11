@@ -44,7 +44,6 @@ const NormalizationAnalysis: React.FC<Props> = ({ data, algorithmName }) => {
     <div className="bg-white p-6 rounded-xl shadow-md border border-gray-100">
       <div className="flex justify-between items-center mb-4">
         <h3 className="text-lg font-bold text-gray-800">{algorithmName} Normalization</h3>
-        <span className="text-[10px] font-mono bg-gray-100 px-2 py-1 rounded">Part VI Analysis</span>
       </div>
       
       <table className="w-full text-[10px] text-left mb-6 border-collapse">
